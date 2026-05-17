@@ -1,0 +1,148 @@
+/* ============================================
+   LAYOUTS — Structural Primitives
+   ============================================ */
+
+/* ── Containers ── */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.container-narrow {
+  max-width: var(--container-narrow);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.container-tight {
+  max-width: var(--container-tight);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* ── Section Spacing ── */
+.section {
+  padding-top: var(--sp-10);
+  padding-bottom: var(--sp-10);
+}
+
+.section-sm {
+  padding-top: var(--sp-8);
+  padding-bottom: var(--sp-8);
+}
+
+.section-lg {
+  padding-top: var(--sp-11);
+  padding-bottom: var(--sp-11);
+}
+
+/* ── Split View (PDP) ── */
+.split-view {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-8);
+  align-items: start;
+}
+
+.split-view__sticky {
+  position: sticky;
+  top: calc(var(--header-height) + var(--sp-6));
+}
+
+@media (max-width: 1024px) {
+  .split-view {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+  .split-view__sticky {
+    position: relative;
+    top: auto;
+  }
+}
+
+/* ── Asymmetric Grid ── */
+.grid-asymmetric {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--sp-7);
+}
+
+.grid-asymmetric--reverse {
+  grid-template-columns: 1.2fr 1fr;
+}
+
+@media (max-width: 768px) {
+  .grid-asymmetric,
+  .grid-asymmetric--reverse {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+}
+
+/* ── Product Grid ── */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-6) var(--sp-5);
+}
+
+@media (max-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-5) var(--sp-4);
+  }
+}
+
+@media (max-width: 640px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+}
+
+/* ── Flex Utilities ── */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-end { justify-content: flex-end; }
+.gap-1 { gap: var(--sp-1); }
+.gap-2 { gap: var(--sp-2); }
+.gap-3 { gap: var(--sp-3); }
+.gap-4 { gap: var(--sp-4); }
+.gap-5 { gap: var(--sp-5); }
+.gap-6 { gap: var(--sp-6); }
+
+/* ── Text Utilities ── */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+/* ── Dividers ── */
+.divider {
+  width: 100%;
+  height: 0.5px;
+  background: var(--border-subtle);
+  border: none;
+}
+
+.divider--gold {
+  background: var(--border-gold);
+}
+
+/* ── Page Transition ── */
+.page-enter {
+  animation: fadeInUp var(--duration-slow) var(--ease-out) forwards;
+}

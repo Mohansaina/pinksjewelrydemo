@@ -1,0 +1,523 @@
+/* ============================================
+   HOMEPAGE — The Artisanal Narrative
+   ============================================ */
+
+/* ── Hero Section ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg-onyx);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  transform: scale(1.05);
+  transition: transform 12s ease;
+}
+
+.hero:hover .hero__bg {
+  transform: scale(1);
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 17, 0.3) 0%,
+    rgba(17, 17, 17, 0.15) 40%,
+    rgba(17, 17, 17, 0.5) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  padding: var(--sp-6);
+  animation: fadeInUp 1.2s var(--ease-out) forwards;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: var(--sp-5);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: var(--fw-light);
+  font-style: italic;
+  color: var(--text-inverse);
+  line-height: 1.1;
+  margin-bottom: var(--sp-5);
+}
+
+.hero__subtitle {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-lg);
+  font-weight: var(--fw-light);
+  color: rgba(253, 251, 247, 0.75);
+  letter-spacing: var(--ls-wide);
+  margin-bottom: var(--sp-7);
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-7);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--bg-onyx);
+  background: var(--accent-gold);
+  border: 1px solid var(--accent-gold);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.hero__cta:hover {
+  background: transparent;
+  color: var(--accent-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.hero__scroll-indicator {
+  position: absolute;
+  bottom: var(--sp-7);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  color: rgba(253, 251, 247, 0.5);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  animation: floatSlow 2.5s ease-in-out infinite;
+}
+
+.hero__scroll-indicator i {
+  font-size: 1.25rem;
+}
+
+/* ── Value Proposition Marquee ── */
+.marquee-section {
+  background: var(--bg-primary);
+  border-top: 0.5px solid var(--border-gold);
+  border-bottom: 0.5px solid var(--border-gold);
+  padding: var(--sp-5) 0;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  gap: var(--sp-7);
+  animation: marqueeScroll 30s linear infinite;
+  width: max-content;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.marquee-item__icon {
+  color: var(--accent-gold);
+  font-size: 1rem;
+}
+
+.marquee-item__divider {
+  width: 4px;
+  height: 4px;
+  background: var(--accent-gold);
+  border-radius: var(--radius-full);
+  opacity: 0.5;
+}
+
+/* ── Dual Collection Split ── */
+.collections-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 85vh;
+}
+
+@media (max-width: 768px) {
+  .collections-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.collection-panel {
+  position: relative;
+  padding: var(--sp-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 550px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.collection-panel__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slower) var(--ease-out);
+}
+
+.collection-panel:hover .collection-panel__bg {
+  transform: scale(1.05);
+}
+
+.collection-panel__overlay {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--duration-normal) ease;
+}
+
+.collection-panel--raw .collection-panel__overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 17, 0.2) 0%,
+    rgba(17, 17, 17, 0.75) 100%
+  );
+}
+
+.collection-panel--refined .collection-panel__overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(253, 251, 247, 0.1) 0%,
+    rgba(253, 251, 247, 0.85) 100%
+  );
+}
+
+.collection-panel__content {
+  position: relative;
+  z-index: 2;
+}
+
+.collection-panel__eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  margin-bottom: var(--sp-3);
+}
+
+.collection-panel--raw .collection-panel__eyebrow {
+  color: var(--accent-gold);
+}
+
+.collection-panel--refined .collection-panel__eyebrow {
+  color: var(--accent-forest);
+}
+
+.collection-panel__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  font-style: italic;
+  line-height: var(--lh-tight);
+  margin-bottom: var(--sp-3);
+}
+
+.collection-panel--raw .collection-panel__title {
+  color: var(--text-inverse);
+}
+
+.collection-panel--refined .collection-panel__title {
+  color: var(--text-primary);
+}
+
+.collection-panel__desc {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  max-width: 380px;
+  margin-bottom: var(--sp-5);
+  line-height: var(--lh-relaxed);
+}
+
+.collection-panel--raw .collection-panel__desc {
+  color: rgba(253, 251, 247, 0.7);
+}
+
+.collection-panel--refined .collection-panel__desc {
+  color: var(--text-secondary);
+}
+
+.collection-panel__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  transition: gap var(--duration-normal) var(--ease-out);
+}
+
+.collection-panel__link:hover {
+  gap: var(--sp-4);
+}
+
+.collection-panel--raw .collection-panel__link {
+  color: var(--accent-gold);
+}
+
+.collection-panel--refined .collection-panel__link {
+  color: var(--accent-forest);
+}
+
+/* ── Signature Pieces Carousel ── */
+.signature-section {
+  background: var(--bg-primary);
+}
+
+.signature-scroll {
+  display: flex;
+  gap: var(--sp-5);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: var(--sp-4) 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.signature-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.signature-card {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+}
+
+.signature-card__image {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--sp-4);
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.signature-card:hover .signature-card__image {
+  transform: scale(1.02);
+}
+
+.signature-card__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  margin-bottom: var(--sp-1);
+}
+
+.signature-card__price {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+}
+
+/* ── Craftsmanship Story ── */
+.craftsmanship-section {
+  background: var(--bg-secondary);
+}
+
+.craftsmanship-image {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.craftsmanship-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--sp-7) 0;
+}
+
+.craftsmanship-text {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+  margin-bottom: var(--sp-6);
+}
+
+.craftsmanship-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-5);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-item__number {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-light);
+  color: var(--accent-gold);
+  line-height: 1;
+  margin-bottom: var(--sp-2);
+}
+
+.stat-item__label {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── Testimonials ── */
+.testimonials-section {
+  background: var(--bg-onyx);
+  color: var(--text-inverse);
+}
+
+.testimonial-slider {
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-track {
+  display: flex;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.testimonial-card {
+  flex: 0 0 100%;
+  padding: var(--sp-7) var(--sp-8);
+  text-align: center;
+}
+
+.testimonial-card__stars {
+  margin-bottom: var(--sp-5);
+}
+
+.testimonial-card__quote {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-light);
+  font-style: italic;
+  line-height: var(--lh-normal);
+  max-width: 700px;
+  margin: 0 auto var(--sp-5);
+  color: rgba(253, 251, 247, 0.9);
+}
+
+.testimonial-card__author {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.testimonial-card__detail {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  color: rgba(253, 251, 247, 0.5);
+  margin-top: var(--sp-1);
+}
+
+.testimonial-dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-5) 0;
+}
+
+.testimonial-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: rgba(253, 251, 247, 0.3);
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+}
+
+.testimonial-dot.active {
+  background: var(--accent-gold);
+  width: 24px;
+}
+
+/* ── Instagram/Social Grid ── */
+.social-section {
+  background: var(--bg-primary);
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-2);
+}
+
+@media (max-width: 768px) {
+  .social-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.social-grid__item {
+  aspect-ratio: 1;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.social-grid__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out),
+              filter var(--duration-slow) ease;
+}
+
+.social-grid__item:hover img {
+  transform: scale(1.08);
+  filter: brightness(0.85);
+}
